@@ -3,22 +3,19 @@ import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 import { getStorage } from "firebase/storage";
 
-// --- BURAYI KENDİ KODLARINLA DOLDUR ---
+// Vercel'de tanımlayacağımız ortam değişkenlerini kullanıyoruz.
 const firebaseConfig = {
-  apiKey: "AIzaSyB6pENEutAMh1Q2mAQYe8s7RRjUtwUm-28",
-  authDomain: "engin-liva.firebaseapp.com",
-  projectId: "engin-liva",
-  storageBucket: "engin-liva.firebasestorage.app",
-  messagingSenderId: "623591215612",
-  appId: "1:623591215612:web:0694603ae6873302dee279"
+  // Lütfen bu değişken isimlerini Vercel'de AYNEN bu şekilde tanımla!
+  apiKey: import.meta.env.VITE_API_KEY, 
+  authDomain: import.meta.env.VITE_AUTH_DOMAIN, 
+  projectId: import.meta.env.VITE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_APP_ID,
 };
 
-// --------------------------------------
-
-// Uygulamayı başlat (Sadece 1 kere!)
 const app = initializeApp(firebaseConfig);
 
-// Servisleri dışarı aktar
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 export const storage = getStorage(app);
